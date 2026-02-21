@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from 'next/link';
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -25,9 +26,38 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-50 text-gray-900`}
       >
-        {children}
+        <header className="bg-white shadow">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex h-16 items-center justify-between">
+              <Link href="/" className="text-xl font-bold">
+                Carbon Tracker
+              </Link>
+              <nav aria-label="Main navigation" className="space-x-4">
+                <Link href="/" className="hover:text-green-600">
+                  Home
+                </Link>
+                <Link href="/dashboard" className="hover:text-green-600">
+                  Dashboard
+                </Link>
+                <Link href="/alerts" className="hover:text-green-600">
+                  Alerts
+                </Link>
+                <Link href="/rivermonitor" className="hover:text-green-600">
+                  River Monitor
+                </Link>
+                <Link href="/segmentation" className="hover:text-green-600">
+                  Segmentation
+                </Link>
+              </nav>
+            </div>
+          </div>
+        </header>
+        <main className="mx-auto max-w-7xl p-4">{children}</main>
+        <footer className="bg-white mt-12 py-6 text-center text-sm text-gray-500">
+          © 2026 Carbon Footprint Tracker. All rights reserved.
+        </footer>
       </body>
     </html>
   );
